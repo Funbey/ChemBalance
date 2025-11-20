@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faktor yang Mempengaruhi Kesetimbangan Kimia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .module-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .module-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+
+        .module-card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: relative;
+            background: white;
+            max-width: 900px;
+            margin: 50px auto;
+            border-radius: 25px;
+            padding: 40px;
+            max-height: 85vh;
+            overflow-y: auto;
+            animation: slideUp 0.4s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .modal-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            margin-right: 20px;
+        }
+
+        .modal-header h2 {
+            color: #333;
+            font-size: 1.8em;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font
+            cursor: pointer;
+            color: #999;
+            transition: all 0.3s ease;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-btn:hover {
+            background: #f0f0f0;
+            color: #333;
+            transform: rotate(90deg);
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            animation: fadeInLeft 0.5s ease;
+        }
+
+        .info-section.highlight {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe8a1 100%);
+            border-left: 5px solid #ffc107;
+        }
+
+        .info-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            background: #667eea;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            font-size: 1.2em;
+        }
+
+        .info-content {
+            color: #444;
+            line-height: 1.8;
+            font-size: 1.05em;
+        }
+
+        .info-content ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .info-content li {
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+
+        .principle-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .principle-box strong {
+            color: #667eea;
+            font-size: 1.1em;
+        }
+
+        .example-box {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+            border-left: 4px solid #17a2b8;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .scroll-indicator {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background: #667eea;
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .btn-simulation {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-simulation:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        }
+
+        .btn-simulation:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 25px;
+            }
+
+            .btn-simulation {
+                padding: 15px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚗️ Faktor yang Mempengaruhi Kesetimbangan Kimia</h1>
+            <p>Jelajahi bagaimana berbagai faktor dapat menggeser posisi kesetimbangan</p>
+        </div>
+
+        <div class="modules-grid">
+            <div class="module-card" onclick="openModal('konsentrasi')">
+                <div class="module-icon">🧪</div>
+                <h3>Perubahan Konsentrasi</h3>
+                <p>Pelajari bagaimana penambahan atau pengurangan konsentrasi zat dapat menggeser kesetimbangan menurut Asas Le Chatelier</p>
+            </div>
+
+            <div class="module-card" onclick="openModal('tekanan')">
+                <div class="module-icon">🔬</div>
+                <h3>Perubahan Tekanan & Volume</h3>
+                <p>Pahami pengaruh tekanan dan volume terhadap sistem kesetimbangan gas dan bagaimana sistem meresponsnya</p>
+            </div>
+
+            <div class="module-card" onclick="openModal('suhu')">
+                <div class="module-icon">🌡️</div>
+                <h3>Perubahan Suhu</h3>
+                <p>Eksplorasi bagaimana perubahan suhu mempengaruhi kesetimbangan reaksi eksoterm dan endoterm</p>
+            </div>
+
+            <div class="module-card" onclick="openModal('katalis')">
+                <div class="module-icon">⚡</div>
+                <h3>Penambahan Katalis</h3>
+                <p>Temukan peran katalis dalam mempercepat pencapaian kesetimbangan tanpa mengubah posisinya</p>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <p>👆 Klik kartu untuk mempelajari setiap faktor</p>
+        </div>
+    </div>
+
+    <!-- Modal Konsentrasi -->
+    <div id="modal-konsentrasi" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('konsentrasi')">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">🧪</div>
+                <h2>Perubahan Konsentrasi</h2>
+            </div>
+
+            <div class="info-section highlight">
+                <div class="info-title">
+                    <div class="info-icon">💡</div>
+                    Konsep Dasar
+                </div>
+                <div class="info-content">
+                    <p>Ketika konsentrasi salah satu zat dalam kesetimbangan diubah, sistem akan bergeser untuk mengurangi pengaruh perubahan tersebut sesuai dengan <strong>Asas Le Chatelier</strong>.</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">📊</div>
+                    Prinsip Utama
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>Penambahan Reaktan:</strong> Kesetimbangan bergeser ke arah produk (ke kanan) untuk mengurangi konsentrasi reaktan yang ditambahkan</li>
+                        <li><strong>Pengurangan Reaktan:</strong> Kesetimbangan bergeser ke arah reaktan (ke kiri) untuk menggantikan reaktan yang berkurang</li>
+                        <li><strong>Penambahan Produk:</strong> Kesetimbangan bergeser ke arah reaktan (ke kiri) untuk mengurangi konsentrasi produk</li>
+                        <li><strong>Pengurangan Produk:</strong> Kesetimbangan bergeser ke arah produk (ke kanan) untuk membentuk produk kembali</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">🔍</div>
+                    Contoh Aplikasi
+                </div>
+                <div class="info-content">
+                    <div class="principle-box">
+                        <p><strong>Reaksi: N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</strong></p>
+                        <div class="example-box">
+                            <p>• Jika N₂ ditambahkan → kesetimbangan bergeser ke kanan (membentuk lebih banyak NH₃)</p>
+                            <p>• Jika NH₃ diambil → kesetimbangan bergeser ke kanan (membentuk NH₃ baru)</p>
+                            <p>• Jika H₂ dikurangi → kesetimbangan bergeser ke kiri (menguraikan NH₃)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">⚠️</div>
+                    Poin Penting
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li>Perubahan konsentrasi <strong>tidak mengubah nilai K (konstanta kesetimbangan)</strong></li>
+                        <li>Sistem selalu mencoba untuk mencapai kesetimbangan baru</li>
+                        <li>Pergeseran terjadi untuk <strong>melawan</strong> perubahan yang diberikan</li>
+                        <li>Zat padat dan cairan murni tidak mempengaruhi kesetimbangan karena konsentrasinya tetap</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button id="goto-m2a" class="btn-simulation" type="button">
+                    🧪 Lanjut ke Simulasi Interaktif Konsentrasi
+                </button>
+             </div>
+        </div>
+    </div>
+
+    <!-- Modal Tekanan -->
+    <div id="modal-tekanan" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('tekanan')">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">🔬</div>
+                <h2>Perubahan Tekanan & Volume</h2>
+            </div>
+
+            <div class="info-section highlight">
+                <div class="info-title">
+                    <div class="info-icon">💡</div>
+                    Konsep Dasar
+                </div>
+                <div class="info-content">
+                    <p>Perubahan tekanan dan volume hanya mempengaruhi <strong>kesetimbangan yang melibatkan fase gas</strong>. Sistem akan bergeser ke arah yang dapat mengurangi tekanan (jika tekanan diperbesar) atau menambah tekanan (jika tekanan diperkecil).</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">📊</div>
+                    Prinsip Utama
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>Tekanan Diperbesar (Volume Diperkecil):</strong> Kesetimbangan bergeser ke arah yang memiliki jumlah molekul gas lebih sedikit</li>
+                        <li><strong>Tekanan Diperkecil (Volume Diperbesar):</strong> Kesetimbangan bergeser ke arah yang memiliki jumlah molekul gas lebih banyak</li>
+                        <li><strong>Jumlah Molekul Gas Sama:</strong> Perubahan tekanan/volume tidak menggeser kesetimbangan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">🔍</div>
+                    Contoh Aplikasi
+                </div>
+                <div class="info-content">
+                    <div class="principle-box">
+                        <p><strong>Reaksi: N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</strong></p>
+                        <p style="margin: 10px 0;">Jumlah molekul: 1 + 3 = 4 (kiri) vs 2 (kanan)</p>
+                        <div class="example-box">
+                            <p>• Jika tekanan diperbesar → bergeser ke kanan (ke arah jumlah molekul lebih sedikit)</p>
+                            <p>• Jika volume diperbesar → bergeser ke kiri (ke arah jumlah molekul lebih banyak)</p>
+                        </div>
+                    </div>
+                    <div class="principle-box" style="margin-top: 15px;">
+                        <p><strong>Reaksi: H₂(g) + I₂(g) ⇌ 2HI(g)</strong></p>
+                        <p style="margin: 10px 0;">Jumlah molekul: 1 + 1 = 2 (kiri) vs 2 (kanan) → SAMA</p>
+                        <div class="example-box">
+                            <p>• Perubahan tekanan/volume <strong>tidak menggeser</strong> kesetimbangan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">⚠️</div>
+                    Poin Penting
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li>Hanya berlaku untuk <strong>sistem kesetimbangan yang melibatkan gas</strong></li>
+                        <li>Yang dihitung adalah <strong>koefisien molekul gas</strong>, bukan fase lain</li>
+                        <li>Penambahan gas inert (mulia) pada volume tetap tidak menggeser kesetimbangan</li>
+                        <li>Nilai K tetap tidak berubah karena suhu tidak berubah</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Suhu -->
+    <div id="modal-suhu" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('suhu')">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">🌡️</div>
+                <h2>Perubahan Suhu</h2>
+            </div>
+
+            <div class="info-section highlight">
+                <div class="info-title">
+                    <div class="info-icon">💡</div>
+                    Konsep Dasar
+                </div>
+                <div class="info-content">
+                    <p>Suhu adalah <strong>satu-satunya faktor yang dapat mengubah nilai konstanta kesetimbangan (K)</strong>. Pengaruh suhu bergantung pada apakah reaksi bersifat eksoterm (melepas kalor) atau endoterm (menyerap kalor).</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">🔥</div>
+                    Reaksi Eksoterm (ΔH negatif)
+                </div>
+                <div class="info-content">
+                    <p><strong>Reaksi yang melepaskan kalor/panas</strong></p>
+                    <div class="principle-box">
+                        <p>A + B ⇌ C + D + Kalor</p>
+                        <div class="example-box">
+                            <p>• Suhu dinaikkan → kesetimbangan bergeser ke <strong>kiri</strong> (melawan penambahan kalor)</p>
+                            <p>• Suhu diturunkan → kesetimbangan bergeser ke <strong>kanan</strong> (produk bertambah)</p>
+                            <p>• Contoh: N₂(g) + 3H₂(g) ⇌ 2NH₃(g) ΔH = -92 kJ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">❄️</div>
+                    Reaksi Endoterm (ΔH positif)
+                </div>
+                <div class="info-content">
+                    <p><strong>Reaksi yang menyerap kalor/panas</strong></p>
+                    <div class="principle-box">
+                        <p>A + B + Kalor ⇌ C + D</p>
+                        <div class="example-box">
+                            <p>• Suhu dinaikkan → kesetimbangan bergeser ke <strong>kanan</strong> (produk bertambah)</p>
+                            <p>• Suhu diturunkan → kesetimbangan bergeser ke <strong>kiri</strong> (reaktan bertambah)</p>
+                            <p>• Contoh: N₂O₄(g) ⇌ 2NO₂(g) ΔH = +58 kJ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">⚠️</div>
+                    Poin Penting
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>Suhu mengubah nilai K:</strong> Jika K membesar, produk bertambah. Jika K mengecil, reaktan bertambah</li>
+                        <li>Kalor dapat diperlakukan sebagai <strong>reaktan (endoterm)</strong> atau <strong>produk (eksoterm)</strong></li>
+                        <li>Prinsip: Sistem akan bergeser ke arah yang <strong>melawan perubahan suhu</strong></li>
+                        <li>Aplikasi industri: Reaksi eksoterm dilakukan pada suhu rendah untuk hasil maksimal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Katalis -->
+    <div id="modal-katalis" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('katalis')">&times;</span>
+            <div class="modal-header">
+                <div class="modal-icon">⚡</div>
+                <h2>Penambahan Katalis</h2>
+            </div>
+
+            <div class="info-section highlight">
+                <div class="info-title">
+                    <div class="info-icon">💡</div>
+                    Konsep Dasar
+                </div>
+                <div class="info-content">
+                    <p>Katalis adalah zat yang <strong>mempercepat laju reaksi</strong> tanpa ikut bereaksi atau terpakai dalam reaksi. Katalis memberikan jalur reaksi alternatif dengan energi aktivasi yang lebih rendah.</p>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">📊</div>
+                    Prinsip Utama
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>Mempercepat Reaksi Maju dan Balik:</strong> Katalis mempercepat kedua arah reaksi dengan proporsi yang sama</li>
+                        <li><strong>Tidak Menggeser Kesetimbangan:</strong> Posisi kesetimbangan tetap sama, hanya waktu mencapainya yang lebih cepat</li>
+                        <li><strong>Tidak Mengubah Nilai K:</strong> Konstanta kesetimbangan tidak berubah dengan penambahan katalis</li>
+                        <li><strong>Menurunkan Energi Aktivasi:</strong> Membuat reaksi lebih mudah terjadi pada suhu yang sama</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">🔍</div>
+                    Contoh Aplikasi
+                </div>
+                <div class="info-content">
+                    <div class="principle-box">
+                        <p><strong>Reaksi: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)</strong></p>
+                        <div class="example-box">
+                            <p>• <strong>Tanpa katalis:</strong> Mencapai kesetimbangan dalam waktu lama</p>
+                            <p>• <strong>Dengan katalis V₂O₅:</strong> Mencapai kesetimbangan yang sama tetapi lebih cepat</p>
+                            <p>• Komposisi akhir tetap sama, hanya waktu yang berbeda</p>
+                        </div>
+                    </div>
+                    <div class="principle-box" style="margin-top: 15px;">
+                        <p><strong>Proses Haber (Industri):</strong></p>
+                        <div class="example-box">
+                            <p>N₂ + 3H₂ ⇌ 2NH₃ menggunakan katalis besi (Fe) untuk mempercepat produksi amonia</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">✨</div>
+                    Keuntungan Penggunaan Katalis
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li><strong>Efisiensi Waktu:</strong> Kesetimbangan tercapai lebih cepat, meningkatkan produktivitas</li>
+                        <li><strong>Efisiensi Energi:</strong> Reaksi dapat berjalan pada suhu lebih rendah</li>
+                        <li><strong>Ekonomis:</strong> Menghemat biaya operasional dalam industri</li>
+                        <li><strong>Dapat Digunakan Kembali:</strong> Katalis tidak habis bereaksi</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <div class="info-title">
+                    <div class="info-icon">⚠️</div>
+                    Poin Penting
+                </div>
+                <div class="info-content">
+                    <ul>
+                        <li>Katalis <strong>TIDAK menggeser posisi kesetimbangan</strong></li>
+                        <li>Katalis <strong>TIDAK mengubah komposisi</strong> kesetimbangan akhir</li>
+                        <li>Katalis bekerja dengan menurunkan energi aktivasi untuk reaksi maju DAN balik</li>
+                        <li>Sangat penting dalam industri untuk meningkatkan efisiensi produksi</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById('modal-' + type);
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Close modal with ESC key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                const modals = document.querySelectorAll('.modal');
+                modals.forEach(modal => {
+                    modal.style.display = 'none';
+                });
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // pastikan tidak mengarahkan ke akun eksternal; buka m2a.html lokal
+        const gotoM2aBtn = document.getElementById('goto-m2a');
+        if (gotoM2aBtn) {
+            gotoM2aBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                // tutup modal jika terbuka
+                const modal = document.getElementById('modal-konsentrasi');
+                if (modal) modal.style.display = 'none';
+                // langsung navigasi ke halaman simulasi lokal
+                window.location.href = 'm2a.html';
+            });
+        }
+    </script>
+</body>
+</html>

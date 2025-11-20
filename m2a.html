@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Perubahan Konsentrasi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7ec8e3 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .reaction-display {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .reaction-equation {
+            font-size: 2em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .reaction-info {
+            font-size: 1.1em;
+            color: #2a5298;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .control-panel {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            height: fit-content;
+        }
+
+        .control-section {
+            margin-bottom: 25px;
+        }
+
+        .control-section h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .substance-control {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .substance-name {
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .btn-add {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-remove {
+            background: linear-gradient(135deg, #f44336 0%, #e53935 100%);
+            color: white;
+        }
+
+        .btn-remove:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(244, 67, 54, 0.4);
+        }
+
+        .concentration-value {
+            text-align: center;
+            font-size: 1.1em;
+            color: #1e3c72;
+            font-weight: bold;
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 152, 0, 0.4);
+        }
+
+        .visualization-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .view-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        .view-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .view-description {
+            color: #2a5298;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .canvas-container {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e1f5fe 100%);
+            border-radius: 15px;
+            padding: 20px;
+            border: 3px solid #2196f3;
+            position: relative;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            border-radius: 10px;
+        }
+
+        .macro-view {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 200px;
+        }
+
+        .beaker {
+            position: relative;
+            width: 150px;
+            height: 200px;
+            background: linear-gradient(to bottom, rgba(33, 150, 243, 0.1) 0%, rgba(33, 150, 243, 0.3) 100%);
+            border: 4px solid #1e3c72;
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .beaker::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -10px;
+            right: -10px;
+            height: 8px;
+            background: #1e3c72;
+            border-radius: 5px;
+        }
+
+        .solution {
+            width: 100%;
+            transition: all 1s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .beaker-label {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        .arrow {
+            font-size: 3em;
+            color: #2196f3;
+            animation: pulse 2s infinite;
+        }
+
+        .micro-canvas {
+            background: white;
+            border-radius: 10px;
+        }
+
+        .particle {
+            border-radius: 50%;
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .info-box h4 {
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #2a5298;
+            line-height: 1.6;
+        }
+
+        .legend {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #2196f3;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.2);
+        }
+
+        .shift-indicator {
+            text-align: center;
+            padding: 15px;
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            border-radius: 12px;
+            margin-top: 15px;
+            border: 2px solid #ff9800;
+            font-weight: bold;
+            color: #e65100;
+            font-size: 1.1em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Simulasi Perubahan Konsentrasi pada Kesetimbangan</h1>
+            <p>Visualisasi Makroskopik, Mikroskopik, dan Submikroskopik</p>
+        </div>
+
+        <div class="reaction-display">
+            <div class="reaction-equation">
+                N₂(g) + 3H₂(g) ⇌ 2NH₃(g)
+            </div>
+            <div class="reaction-info">
+                Reaksi Pembentukan Amonia (Proses Haber)
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="control-section">
+                    <h3>🎮 Kontrol Konsentrasi</h3>
+                    
+                    <div class="substance-control">
+                        <div class="substance-name">N₂ (Nitrogen)</div>
+                        <div class="button-group">
+                            <button class="btn btn-add" onclick="addSubstance('N2')">➕ Tambah</button>
+                            <button class="btn btn-remove" onclick="removeSubstance('N2')">➖ Kurangi</button>
+                        </div>
+                        <div class="concentration-value">Konsentrasi: <span id="n2-conc">4</span> M</div>
+                    </div>
+
+                    <div class="substance-control">
+                        <div class="substance-name">H₂ (Hidrogen)</div>
+                        <div class="button-group">
+                            <button class="btn btn-add" onclick="addSubstance('H2')">➕ Tambah</button>
+                            <button class="btn btn-remove" onclick="removeSubstance('H2')">➖ Kurangi</button>
+                        </div>
+                        <div class="concentration-value">Konsentrasi: <span id="h2-conc">12</span> M</div>
+                    </div>
+
+                    <div class="substance-control">
+                        <div class="substance-name">NH₃ (Amonia)</div>
+                        <div class="button-group">
+                            <button class="btn btn-add" onclick="addSubstance('NH3')">➕ Tambah</button>
+                            <button class="btn btn-remove" onclick="removeSubstance('NH3')">➖ Kurangi</button>
+                        </div>
+                        <div class="concentration-value">Konsentrasi: <span id="nh3-conc">8</span> M</div>
+                    </div>
+                </div>
+
+                <button class="btn-reset" onclick="resetSimulation()">🔄 Reset Kesetimbangan</button>
+
+                <div class="info-box" style="margin-top: 20px;">
+                    <h4>💡 Petunjuk:</h4>
+                    <p>Klik tombol tambah/kurangi untuk mengubah konsentrasi zat. Amati bagaimana sistem kesetimbangan merespons perubahan tersebut!</p>
+                </div>
+            </div>
+
+            <div class="visualization-panel">
+                <!-- Makroskopik -->
+                <div class="view-container">
+                    <div class="view-title">👁️ Tampilan Makroskopik</div>
+                    <div class="view-description">Pengamatan kasat mata - perubahan warna larutan</div>
+                    <div class="canvas-container">
+                        <div class="macro-view">
+                            <div>
+                                <div class="beaker">
+                                    <div class="solution" id="reactant-solution" style="height: 60%; background: linear-gradient(to top, #64b5f6, #42a5f5);">
+                                        Reaktan
+                                    </div>
+                                </div>
+                                <div class="beaker-label">Sisi Reaktan<br>(N₂ + H₂)</div>
+                            </div>
+                            <div class="arrow">⇌</div>
+                            <div>
+                                <div class="beaker">
+                                    <div class="solution" id="product-solution" style="height: 40%; background: linear-gradient(to top, #4fc3f7, #29b6f6);">
+                                        Produk
+                                    </div>
+                                </div>
+                                <div class="beaker-label">Sisi Produk<br>(NH₃)</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="shift-indicator" id="macro-shift">
+                        ⚖️ Sistem dalam kesetimbangan
+                    </div>
+                </div>
+
+                <!-- Mikroskopik -->
+                <div class="view-container">
+                    <div class="view-title">🔬 Tampilan Mikroskopik</div>
+                    <div class="view-description">Representasi molekul-molekul dalam sistem</div>
+                    <div class="canvas-container">
+                        <canvas id="micro-canvas" class="micro-canvas" width="900" height="300"></canvas>
+                    </div>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #1976d2;"></div>
+                            <span>N₂ (Nitrogen)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #42a5f5;"></div>
+                            <span>H₂ (Hidrogen)</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #4fc3f7;"></div>
+                            <span>NH₃ (Amonia)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submikroskopik -->
+                <div class="view-container">
+                    <div class="view-title">⚛️ Tampilan Submikroskopik</div>
+                    <div class="view-description">Tingkat atom - tumbukan dan ikatan antar partikel</div>
+                    <div class="canvas-container">
+                        <canvas id="submicro-canvas" width="900" height="300"></canvas>
+                    </div>
+                    <div class="info-box">
+                        <h4>📊 Analisis Tumbukan:</h4>
+                        <p id="collision-info">Frekuensi tumbukan dan pembentukan ikatan akan berubah sesuai konsentrasi reaktan dan produk.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let concentrations = {
+            N2: 4,
+            H2: 12,
+            NH3: 8
+        };
+
+        let particles = {
+            N2: [],
+            H2: [],
+            NH3: []
+        };
+
+        let atoms = [];
+
+        // Canvas setup
+        const microCanvas = document.getElementById('micro-canvas');
+        const microCtx = microCanvas.getContext('2d');
+        const submicroCanvas = document.getElementById('submicro-canvas');
+        const submicroCtx = submicroCanvas.getContext('2d');
+
+        // Particle class for microscopic view
+        class Particle {
+            constructor(type, x, y) {
+                this.type = type;
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 2;
+                this.vy = (Math.random() - 0.5) * 2;
+                this.radius = type === 'H2' ? 12 : 15;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < this.radius || this.x > microCanvas.width - this.radius) {
+                    this.vx *= -1;
+                }
+                if (this.y < this.radius || this.y > microCanvas.height - this.radius) {
+                    this.vy *= -1;
+                }
+            }
+
+            draw(ctx) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                
+                if (this.type === 'N2') {
+                    ctx.fillStyle = '#1976d2';
+                } else if (this.type === 'H2') {
+                    ctx.fillStyle = '#42a5f5';
+                } else {
+                    ctx.fillStyle = '#4fc3f7';
+                }
+                
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 10px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.type, this.x, this.y);
+            }
+        }
+
+        // Atom class for submicroscopic view
+        class Atom {
+            constructor(element, x, y) {
+                this.element = element;
+                this.x = x;
+                this.y = y;
+                this.vx = (Math.random() - 0.5) * 3;
+                this.vy = (Math.random() - 0.5) * 3;
+                this.radius = element === 'H' ? 8 : 12;
+                this.bondedTo = null;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+
+                if (this.x < this.radius || this.x > submicroCanvas.width - this.radius) {
+                    this.vx *= -1;
+                }
+                if (this.y < this.radius || this.y > submicroCanvas.height - this.radius) {
+                    this.vy *= -1;
+                }
+            }
+
+            draw(ctx) {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                
+                if (this.element === 'N') {
+                    ctx.fillStyle = '#0d47a1';
+                } else {
+                    ctx.fillStyle = '#64b5f6';
+                }
+                
+                ctx.fill();
+                ctx.strokeStyle = 'white';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                ctx.fillStyle = 'white';
+                ctx.font = 'bold 10px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.element, this.x, this.y);
+            }
+        }
+
+        function initializeParticles() {
+            particles = { N2: [], H2: [], NH3: [] };
+            
+            // Create N2 particles
+            for (let i = 0; i < concentrations.N2; i++) {
+                particles.N2.push(new Particle('N2', 
+                    Math.random() * (microCanvas.width - 40) + 20,
+                    Math.random() * (microCanvas.height - 40) + 20
+                ));
+            }
+
+            // Create H2 particles
+            for (let i = 0; i < concentrations.H2; i++) {
+                particles.H2.push(new Particle('H2',
+                    Math.random() * (microCanvas.width - 40) + 20,
+                    Math.random() * (microCanvas.height - 40) + 20
+                ));
+            }
+
+            // Create NH3 particles
+            for (let i = 0; i < concentrations.NH3; i++) {
+                particles.NH3.push(new Particle('NH3',
+                    Math.random() * (microCanvas.width - 40) + 20,
+                    Math.random() * (microCanvas.height - 40) + 20
+                ));
+            }
+        }
+
+        function initializeAtoms() {
+            atoms = [];
+            
+            // Create N atoms (2 per N2)
+            for (let i = 0; i < concentrations.N2 * 2; i++) {
+                atoms.push(new Atom('N',
+                    Math.random() * (submicroCanvas.width - 40) + 20,
+                    Math.random() * (submicroCanvas.height - 40) + 20
+                ));
+            }
+
+            // Create H atoms (2 per H2)
+            for (let i = 0; i < concentrations.H2 * 2; i++) {
+                atoms.push(new Atom('H',
+                    Math.random() * (submicroCanvas.width - 40) + 20,
+                    Math.random() * (submicroCanvas.height - 40) + 20
+                ));
+            }
+
+            // Create NH3 groups
+            for (let i = 0; i < concentrations.NH3; i++) {
+                const centerX = Math.random() * (submicroCanvas.width - 80) + 40;
+                const centerY = Math.random() * (submicroCanvas.height - 80) + 40;
+                
+                atoms.push(new Atom('N', centerX, centerY));
+                atoms.push(new Atom('H', centerX + 20, centerY - 10));
+                atoms.push(new Atom('H', centerX - 20, centerY - 10));
+                atoms.push(new Atom('H', centerX, centerY + 20));
+            }
+        }
+
+        function updateMacroscopic() {
+            const totalReactant = concentrations.N2 + concentrations.H2;
+            const totalProduct = concentrations.NH3;
+            const total = totalReactant + totalProduct;
+
+            const reactantHeight = (totalReactant / total) * 80;
+            const productHeight = (totalProduct / total) * 80;
+
+            document.getElementById('reactant-solution').style.height = reactantHeight + '%';
+            document.getElementById('product-solution').style.height = productHeight + '%';
+
+            // Update shift indicator
+            const shiftText = document.getElementById('macro-shift');
+            if (totalReactant > totalProduct * 1.5) {
+                shiftText.innerHTML = '⬅️ Kesetimbangan bergeser ke KIRI (menuju reaktan)';
+                shiftText.style.background = 'linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%)';
+            } else if (totalProduct > totalReactant * 1.5) {
+                shiftText.innerHTML = '➡️ Kesetimbangan bergeser ke KANAN (menuju produk)';
+                shiftText.style.background = 'linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%)';
+            } else {
+                shiftText.innerHTML = '⚖️ Sistem dalam kesetimbangan';
+                shiftText.style.background = 'linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%)';
+            }
+        }
+
+        function animateMicroscopic() {
+            microCtx.clearRect(0, 0, microCanvas.width, microCanvas.height);
+
+            // Update and draw all particles
+            [...particles.N2, ...particles.H2, ...particles.NH3].forEach(particle => {
+                particle.update();
+                particle.draw(microCtx);
+            });
+
+            requestAnimationFrame(animateMicroscopic);
+        }
+
+        function animateSubmicroscopic() {
+            submicroCtx.clearRect(0, 0, submicroCanvas.width, submicroCanvas.height);
+
+            // Draw bonds between nearby atoms
+            atoms.forEach((atom1, i) => {
+                atoms.slice(i + 1).forEach(atom2 => {
+                    const dx = atom2.x - atom1.x;
+                    const dy = atom2.y - atom1.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 30 && 
+                        ((atom1.element === 'N' && atom2.element === 'H') || 
+                         (atom1.element === 'H' && atom2.element === 'N'))) {
+                        submicroCtx.beginPath();
+                        submicroCtx.moveTo(atom1.x, atom1.y);
+                        submicroCtx.lineTo(atom2.x, atom2.y);
+                        submicroCtx.strokeStyle = 'rgba(255, 193, 7, 0.6)';
+                        submicroCtx.lineWidth = 3;
+                        submicroCtx.stroke();
+                    }
+                });
+            });
+
+            // Update and draw all atoms
+            atoms.forEach(atom => {
+                atom.update();
+                atom.draw(submicroCtx);
+            });
+
+            // Update collision info
+            const nAtoms = atoms.filter(a => a.element === 'N').length;
+            const hAtoms = atoms.filter(a => a.element === 'H').length;
+            document.getElementById('collision-info').innerHTML = 
+                `Atom N: ${nAtoms} | Atom H: ${hAtoms} | Total tumbukan potensial: ~${Math.floor(nAtoms * hAtoms / 10)}/detik`;
+
+            requestAnimationFrame(animateSubmicroscopic);
+        }
+
+        function addSubstance(type) {
+            concentrations[type]++;
+            if (concentrations[type] > 20) concentrations[type] = 20;
+            updateDisplay();
+        }
+
+        function removeSubstance(type) {
+            concentrations[type]--;
+            if (concentrations[type] < 0) concentrations[type] = 0;
+            updateDisplay();
+        }
+
+        function resetSimulation() {
+            concentrations = { N2: 4, H2: 12, NH3: 8 };
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Update concentration displays
+            document.getElementById('n2-conc').textContent = concentrations.N2;
+            document.getElementById('h2-conc').textContent = concentrations.H2;
+            document.getElementById('nh3-conc').textContent = concentrations.NH3;
+
+            // Reinitialize particles
+            initializeParticles();
+            initializeAtoms();
+            
+            // Update macroscopic view
+            updateMacroscopic();
+        }
+
+        // Initialize
+        initializeParticles();
+        initializeAtoms();
+        updateMacroscopic();
+        animateMicroscopic();
+        animateSubmicroscopic();
+    </script>
+</body>
+</html>

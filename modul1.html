@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Konsep Dasar Kesetimbangan Kimia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #7c3aed 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .molecule-animation {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .equilibrium-arrow {
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .interactive-demo {
+            background: linear-gradient(45deg, #f0f9ff, #e0f2fe);
+            border: 2px dashed #0ea5e9;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gray-50"><!-- Navigation Header -->
+  <header class="bg-white shadow-sm border-b border-gray-200">
+   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center py-4">
+     <div class="flex items-center"><button id="back-button" href="index.html" class="mr-4 p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors">
+       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg></button>
+      <h1 class="text-xl font-semibold text-gray-900">Modul 1: Konsep Dasar</h1>
+     </div>
+     <div class="flex items-center space-x-4">
+      <div class="text-sm text-gray-500">
+       Progress: 1/4
+      </div>
+      <div class="w-32 bg-gray-200 rounded-full h-2">
+       <div class="bg-blue-500 h-2 rounded-full w-1/4"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </header>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"><!-- Hero Section -->
+   <section class="text-center mb-12 fade-in">
+    <div class="gradient-bg rounded-2xl p-8 text-white mb-8">
+     <h1 id="page-title" class="text-3xl sm:text-4xl font-bold mb-4">Konsep Dasar Kesetimbangan Kimia</h1>
+     <p id="intro-text" class="text-lg sm:text-xl text-blue-100 max-w-3xl mx-auto">Mari pelajari konsep fundamental kesetimbangan kimia dan memahami bagaimana reaksi dapat berjalan dua arah</p>
+    </div>
+   </section><!-- Definition Section -->
+   <section class="mb-12 fade-in">
+    <div class="bg-white rounded-xl shadow-lg p-8 border border-gray-100">
+     <h2 id="definition-title" class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+      <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center mr-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div> Apa itu Kesetimbangan Kimia?</h2>
+     <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+       <p class="text-lg text-gray-700 mb-4 leading-relaxed"><strong>Kesetimbangan kimia</strong> adalah kondisi dalam suatu reaksi reversibel dimana laju reaksi maju sama dengan laju reaksi balik, sehingga konsentrasi reaktan dan produk tetap konstan.</p>
+       <div class="bg-blue-50 border-l-4 border-blue-500 p-4 rounded-r-lg">
+        <p class="text-blue-800 font-medium">💡 <strong>Ingat:</strong> Kesetimbangan bersifat dinamis, artinya reaksi tetap berlangsung tetapi tidak ada perubahan netto dalam konsentrasi.</p>
+       </div>
+      </div><!-- Interactive Equilibrium Visualization -->
+      <div class="interactive-demo rounded-xl p-6">
+       <div class="text-center">
+        <h3 class="font-semibold text-gray-800 mb-4">Visualisasi Kesetimbangan</h3>
+        <div class="flex items-center justify-center space-x-4">
+         <div class="text-center">
+          <div class="w-16 h-16 bg-red-400 rounded-full flex items-center justify-center molecule-animation"><span class="text-white font-bold">A</span>
+          </div>
+          <p class="text-sm mt-2 text-gray-600">Reaktan</p>
+         </div>
+         <div class="flex flex-col items-center">
+          <svg class="w-12 h-6 text-blue-600 equilibrium-arrow" fill="currentColor" viewbox="0 0 24 24"><path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
+          </svg>
+          <svg class="w-12 h-6 text-blue-600 equilibrium-arrow" fill="currentColor" viewbox="0 0 24 24" style="transform: rotate(180deg); margin-top: -4px;"><path d="M16.01 11H4v2h12.01v3L20 12l-3.99-4z" />
+          </svg>
+         </div>
+         <div class="text-center">
+          <div class="w-16 h-16 bg-green-400 rounded-full flex items-center justify-center molecule-animation" style="animation-delay: -1s;"><span class="text-white font-bold">B</span>
+          </div>
+          <p class="text-sm mt-2 text-gray-600">Produk</p>
+         </div>
+        </div>
+        <p class="text-sm text-gray-600 mt-4">Laju reaksi maju = Laju reaksi balik</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Characteristics Section -->
+   <section class="mb-12 fade-in">
+    <h2 id="characteristics-title" class="text-2xl font-bold text-gray-900 mb-8 flex items-center">
+     <div class="w-10 h-10 bg-violet-500 rounded-lg flex items-center justify-center mr-4">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+     </div> Ciri-ciri Kesetimbangan Dinamis</h2>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Laju Reaksi Sama</h3>
+      <p class="text-gray-600">Laju reaksi maju sama dengan laju reaksi balik (v₁ = v₂)</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-violet-500 to-purple-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Konsentrasi Tetap</h3>
+      <p class="text-gray-600">Konsentrasi reaktan dan produk tidak berubah terhadap waktu</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-amber-500 to-orange-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Bersifat Dinamis</h3>
+      <p class="text-gray-600">Reaksi tetap berlangsung dua arah secara bersamaan</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Sistem Tertutup</h3>
+      <p class="text-gray-600">Terjadi dalam sistem tertutup tanpa pertukaran materi dengan lingkungan</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-red-500 to-pink-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Suhu Konstan</h3>
+      <p class="text-gray-600">Kesetimbangan tercapai pada suhu dan tekanan yang konstan</p>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-md card-hover border border-gray-100">
+      <div class="w-12 h-12 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-lg flex items-center justify-center mb-4">
+       <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+       </svg>
+      </div>
+      <h3 class="text-lg font-semibold text-gray-900 mb-3">Dapat Digeser</h3>
+      <p class="text-gray-600">Kesetimbangan dapat bergeser jika kondisi sistem diubah</p>
+     </div>
+    </div>
+   </section><!-- Examples Section -->
+   <section class="mb-12 fade-in">
+    <h2 id="examples-title" class="text-2xl font-bold text-gray-900 mb-8 flex items-center">
+     <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center mr-4">
+      <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+      </svg>
+     </div> Contoh Reaksi Kesetimbangan</h2>
+    <div class="grid lg:grid-cols-2 gap-8">
+     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Sintesis Amonia (Proses Haber)</h3>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4 text-center">
+       <p class="text-lg font-mono text-gray-800">N₂(g) + 3H₂(g) ⇌ 2NH₃(g)</p>
+      </div>
+      <p class="text-gray-600 mb-4">Reaksi pembentukan amonia dari nitrogen dan hidrogen. Reaksi ini sangat penting dalam industri pupuk.</p>
+      <div class="bg-blue-50 p-4 rounded-lg">
+       <p class="text-sm text-blue-800"><strong>Aplikasi:</strong> Produksi pupuk nitrogen untuk pertanian</p>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Disosiasi Asam Lemah</h3>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4 text-center">
+       <p class="text-lg font-mono text-gray-800">CH₃COOH(aq) ⇌ CH₃COO⁻(aq) + H⁺(aq)</p>
+      </div>
+      <p class="text-gray-600 mb-4">Asam asetat (cuka) mengalami ionisasi parsial dalam air, mencapai kesetimbangan antara molekul dan ion.</p>
+      <div class="bg-green-50 p-4 rounded-lg">
+       <p class="text-sm text-green-800"><strong>Aplikasi:</strong> Buffer system dalam tubuh dan industri makanan</p>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Kesetimbangan Fase</h3>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4 text-center">
+       <p class="text-lg font-mono text-gray-800">H₂O(l) ⇌ H₂O(g)</p>
+      </div>
+      <p class="text-gray-600 mb-4">Kesetimbangan antara air cair dan uap air pada suhu tertentu dalam wadah tertutup.</p>
+      <div class="bg-purple-50 p-4 rounded-lg">
+       <p class="text-sm text-purple-800"><strong>Aplikasi:</strong> Sistem pendingin dan humidifikasi</p>
+      </div>
+     </div>
+     <div class="bg-white rounded-xl p-6 shadow-lg border border-gray-100">
+      <h3 class="text-xl font-semibold text-gray-900 mb-4">Reaksi Esterifikasi</h3>
+      <div class="bg-gray-50 rounded-lg p-4 mb-4 text-center">
+       <p class="text-lg font-mono text-gray-800">CH₃COOH + C₂H₅OH ⇌ CH₃COOC₂H₅ + H₂O</p>
+      </div>
+      <p class="text-gray-600 mb-4">Pembentukan ester dari asam karboksilat dan alkohol, dengan air sebagai produk sampingan.</p>
+      <div class="bg-amber-50 p-4 rounded-lg">
+       <p class="text-sm text-amber-800"><strong>Aplikasi:</strong> Industri parfum, flavor, dan pelarut</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Interactive Quiz Section -->
+   <section class="mb-12 fade-in">
+    <div class="bg-gradient-to-r from-blue-500 to-violet-600 rounded-xl p-8 text-white">
+     <h2 class="text-2xl font-bold mb-6 text-center">🧠 Uji Pemahaman Anda</h2>
+     <div id="quiz-container" class="max-w-2xl mx-auto">
+      <div id="question-card" class="bg-white rounded-lg p-6 text-gray-900">
+       <h3 class="text-lg font-semibold mb-4">Pertanyaan 1 dari 3</h3>
+       <p class="text-lg mb-6">Apa yang dimaksud dengan kesetimbangan dinamis?</p>
+       <div class="space-y-3"><button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-answer="wrong"> A. Reaksi berhenti sepenuhnya </button> <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-answer="correct"> B. Laju reaksi maju sama dengan laju reaksi balik </button> <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-answer="wrong"> C. Konsentrasi reaktan selalu lebih besar dari produk </button> <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-answer="wrong"> D. Reaksi hanya berjalan satu arah </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Navigation Footer -->
+   <section class="text-center">
+    <div class="flex justify-between items-center max-w-md mx-auto"><button id="prev-module" class="px-6 py-3 text-gray-600 bg-gray-100 rounded-lg hover:bg-gray-200 transition-colors" disabled> ← Sebelumnya </button> <span class="text-gray-500">1 / 4</span> <button id="next-module" class="px-6 py-3 text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors"> Selanjutnya → </button>
+    </div>
+   </section>
+  </main>
+  <script>
+        // Configuration object for editable content
+        const defaultConfig = {
+            page_title: "Konsep Dasar Kesetimbangan Kimia",
+            intro_text: "Mari pelajari konsep fundamental kesetimbangan kimia dan memahami bagaimana reaksi dapat berjalan dua arah",
+            definition_title: "Apa itu Kesetimbangan Kimia?",
+            characteristics_title: "Ciri-ciri Kesetimbangan Dinamis",
+            examples_title: "Contoh Reaksi Kesetimbangan"
+        };
+
+        // Initialize Element SDK
+        async function initializeApp() {
+            if (window.elementSdk) {
+                await window.elementSdk.init({
+                    defaultConfig,
+                    onConfigChange: async (config) => {
+                        // Update page title
+                        const pageTitle = document.getElementById('page-title');
+                        if (pageTitle) {
+                            pageTitle.textContent = config.page_title || defaultConfig.page_title;
+                        }
+
+                        // Update intro text
+                        const introText = document.getElementById('intro-text');
+                        if (introText) {
+                            introText.textContent = config.intro_text || defaultConfig.intro_text;
+                        }
+
+                        // Update definition title
+                        const definitionTitle = document.getElementById('definition-title');
+                        if (definitionTitle) {
+                            const icon = definitionTitle.querySelector('div');
+                            definitionTitle.innerHTML = '';
+                            definitionTitle.appendChild(icon);
+                            definitionTitle.appendChild(document.createTextNode(config.definition_title || defaultConfig.definition_title));
+                        }
+
+                        // Update characteristics title
+                        const characteristicsTitle = document.getElementById('characteristics-title');
+                        if (characteristicsTitle) {
+                            const icon = characteristicsTitle.querySelector('div');
+                            characteristicsTitle.innerHTML = '';
+                            characteristicsTitle.appendChild(icon);
+                            characteristicsTitle.appendChild(document.createTextNode(config.characteristics_title || defaultConfig.characteristics_title));
+                        }
+
+                        // Update examples title
+                        const examplesTitle = document.getElementById('examples-title');
+                        if (examplesTitle) {
+                            const icon = examplesTitle.querySelector('div');
+                            examplesTitle.innerHTML = '';
+                            examplesTitle.appendChild(icon);
+                            examplesTitle.appendChild(document.createTextNode(config.examples_title || defaultConfig.examples_title));
+                        }
+                    },
+                    mapToCapabilities: (config) => ({
+                        recolorables: [],
+                        borderables: [],
+                        fontEditable: undefined,
+                        fontSizeable: undefined
+                    }),
+                    mapToEditPanelValues: (config) => new Map([
+                        ["page_title", config.page_title || defaultConfig.page_title],
+                        ["intro_text", config.intro_text || defaultConfig.intro_text],
+                        ["definition_title", config.definition_title || defaultConfig.definition_title],
+                        ["characteristics_title", config.characteristics_title || defaultConfig.characteristics_title],
+                        ["examples_title", config.examples_title || defaultConfig.examples_title]
+                    ])
+                });
+            }
+        }
+
+        // Quiz functionality
+        let currentQuestion = 0;
+        const questions = [
+            {
+                question: "Apa yang dimaksud dengan kesetimbangan dinamis?",
+                options: [
+                    { text: "A. Reaksi berhenti sepenuhnya", correct: false },
+                    { text: "B. Laju reaksi maju sama dengan laju reaksi balik", correct: true },
+                    { text: "C. Konsentrasi reaktan selalu lebih besar dari produk", correct: false },
+                    { text: "D. Reaksi hanya berjalan satu arah", correct: false }
+                ]
+            },
+            {
+                question: "Manakah yang BUKAN ciri-ciri kesetimbangan kimia?",
+                options: [
+                    { text: "A. Konsentrasi reaktan dan produk tetap", correct: false },
+                    { text: "B. Laju reaksi maju = laju reaksi balik", correct: false },
+                    { text: "C. Reaksi berhenti total", correct: true },
+                    { text: "D. Terjadi dalam sistem tertutup", correct: false }
+                ]
+            },
+            {
+                question: "Contoh reaksi kesetimbangan dalam kehidupan sehari-hari adalah:",
+                options: [
+                    { text: "A. Pembakaran kayu", correct: false },
+                    { text: "B. Disosiasi asam cuka dalam air", correct: true },
+                    { text: "C. Korosi besi", correct: false },
+                    { text: "D. Fotosintesis", correct: false }
+                ]
+            }
+        ];
+
+        function setupQuiz() {
+            const quizOptions = document.querySelectorAll('.quiz-option');
+            quizOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove previous selections
+                    quizOptions.forEach(opt => {
+                        opt.classList.remove('bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+                    });
+                    
+                    // Show correct/incorrect
+                    if (this.dataset.answer === 'correct') {
+                        this.classList.add('bg-green-100', 'border-green-500');
+                        setTimeout(() => {
+                            showNextQuestion();
+                        }, 1500);
+                    } else {
+                        this.classList.add('bg-red-100', 'border-red-500');
+                        // Show correct answer
+                        quizOptions.forEach(opt => {
+                            if (opt.dataset.answer === 'correct') {
+                                opt.classList.add('bg-green-100', 'border-green-500');
+                            }
+                        });
+                        setTimeout(() => {
+                            showNextQuestion();
+                        }, 2000);
+                    }
+                });
+            });
+        }
+
+        function showNextQuestion() {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                updateQuizQuestion();
+            } else {
+                showQuizComplete();
+            }
+        }
+
+        function updateQuizQuestion() {
+            const questionCard = document.getElementById('question-card');
+            const question = questions[currentQuestion];
+            
+            questionCard.innerHTML = `
+                <h3 class="text-lg font-semibold mb-4">Pertanyaan ${currentQuestion + 1} dari ${questions.length}</h3>
+                <p class="text-lg mb-6">${question.question}</p>
+                <div class="space-y-3">
+                    ${question.options.map(option => `
+                        <button class="quiz-option w-full text-left p-3 rounded-lg border border-gray-200 hover:bg-blue-50 hover:border-blue-300 transition-colors" data-answer="${option.correct ? 'correct' : 'wrong'}">
+                            ${option.text}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+            
+            setupQuiz();
+        }
+
+        function showQuizComplete() {
+            const questionCard = document.getElementById('question-card');
+            questionCard.innerHTML = `
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-green-600 mb-2">Selamat! 🎉</h3>
+                    <p class="text-gray-600 mb-4">Anda telah menyelesaikan kuis konsep dasar kesetimbangan kimia.</p>
+                    <button id="restart-quiz" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                        Ulangi Kuis
+                    </button>
+                </div>
+            `;
+            
+            document.getElementById('restart-quiz').addEventListener('click', () => {
+                currentQuestion = 0;
+                updateQuizQuestion();
+            });
+        }
+
+        // Navigation handlers: go back to landing page with fade transition
+        function goToLanding() {
+            document.documentElement.style.transition = 'opacity .45s ease';
+            document.documentElement.style.opacity = '0.02';
+            setTimeout(() => { window.location.href = 'index.html'; }, 300);
+        }
+
+        // Back button in header
+        const backBtn = document.getElementById('back-button');
+        if (backBtn) backBtn.addEventListener('click', goToLanding);
+
+        // "Sebelumnya" footer button - enable and attach navigation
+        const prevBtn = document.getElementById('prev-module');
+        if (prevBtn) {
+            prevBtn.removeAttribute('disabled');
+            prevBtn.addEventListener('click', goToLanding);
+        }
+
+        // Next module handler (kept visual feedback)
+        const nextBtn = document.getElementById('next-module');
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function() {
+                this.innerHTML = '<svg class="w-6 h-6 animate-spin mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" class="opacity-25"></circle></svg>Memuat...';
+                setTimeout(() => { this.innerHTML = 'Selanjutnya →'; }, 900);
+            });
+        }
+
+        // Initialize the application
+        initializeApp();
+        setupQuiz();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'996519ed96a8ea7d',t:'MTc2MTc2NjM3Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
